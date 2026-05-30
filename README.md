@@ -1,36 +1,130 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🛠️ ConnectHub
 
-## Getting Started
+ConnectHub is a developer-first, premium **hyperlocal service marketplace & civic grievance reporting platform** designed to connect local citizens, service providers, and municipal authorities. 
 
-First, run the development server:
+Inspired by clean, technical dark layouts (such as Scale AI), the interface is engineered with a deep obsidian theme, glowing neon accents, and interactive mapping.
+
+---
+
+## 🚀 Key Features
+
+* **Hyperlocal Service Marketplace**: Search, filter, and coordinate with certified local experts (Plumbing, Electrical, Tutoring, Cleaning, Home Renovation, etc.) based on geo-proximity and budget.
+* **Civic Incident Reporting**: Interactive coordinates picker and map logging (using Leaflet Maps & CartoDB Dark Tiles) for potholes, broken streetlights, or waste clearance.
+* **Gamified Volunteering**: Citizens earn **Volunteer Points** (`pts`) and unlock achievement badges by reporting civic problems and participating in neighborhood cleanup drives.
+* **Real-time Simulating Chat**: Direct user-to-provider text message threads styled with custom neon sky-blue to yellow gradient message bubbles and container-scoped scroll locks.
+* **Dual-Mode Data Architecture**: Out-of-the-box stateful mockup database (`localStorage`) for zero-config testing that seamlessly transitions to active **Supabase Cloud PostgreSQL** integration.
+
+---
+
+## 🛠️ Technology Stack
+
+* **Framework**: [Next.js 15](https://nextjs.org/) (App Router, Turbopack)
+* **Language**: TypeScript
+* **Styling**: Tailwind CSS & Vanilla CSS (Obsidian dark variables, Blueprint grids, Ambient radial glow layers)
+* **Animations**: Framer Motion
+* **Maps**: Leaflet Maps (CartoDB Dark Neutral theme)
+* **Backend & Security**: Supabase (PostgreSQL, Row-Level Security, database triggers)
+* **Icons**: Lucide React
+
+---
+
+## 📁 File Structure
+
+```text
+├── app/
+│   ├── globals.css                # Obsidian tech theme, grid lines, radial glows, scrollbars
+│   ├── layout.tsx                 # Root layout, navigation header, and metadata
+│   ├── page.tsx                   # Scale AI-style Landing Page (Hero, Categories, Testimonials, FAQ)
+│   ├── (auth)/
+│   │   ├── login/page.tsx         # Sign-in panel with one-click demo login shortcuts
+│   │   ├── signup/page.tsx        # Sign-up page with role selectors (Seeker, Provider, Authority)
+│   │   └── forgot-password/       # Mock verification screen
+│   ├── dashboard/page.tsx         # Workspace consoles for Seekers, Providers, and Authorities
+│   ├── marketplace/page.tsx       # Search deck, radius filter, and provider cards listing
+│   ├── issues/page.tsx            # Incident report form, live maps, and incident feed logs
+│   ├── chat/page.tsx              # Secure user chat panel with auto-scrolling containers
+│   └── profile/page.tsx           # Portfolio manager, volunteer ratings, and badges
+├── components/
+│   ├── GlassCard.tsx              # Translucent glass container component
+│   ├── Map.tsx                    # Client-only Leaflet Map wrapper
+│   ├── Navbar.tsx                 # Navigation bar, notifications dropdown, and profile routing
+│   └── Footer.tsx                 # Site map links and footer information
+├── lib/
+│   ├── mockDb.ts                  # Stateful local storage mock database with upgrade logic
+│   └── supabaseClient.ts          # Supabase client instantiation
+├── services/
+│   └── db.ts                      # Central API client routing queries between Mock and Cloud Supabase
+├── supabase/
+│   ├── schema.sql                 # Cloud SQL database structure migrations file
+│   └── seed.sql                   # Service categories seeds
+```
+
+---
+
+## ⚙️ Getting Started
+
+### 1. Installation
+
+Clone this repository and install dependencies:
+
+```bash
+git clone https://github.com/Robustron/Connecthubb.git
+cd Connecthubb
+npm install
+```
+
+### 2. Launch Local Server
+
+Run the Next.js development server using Turbopack:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) with your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🧪 Interactive Testing Guide (Zero Configuration)
 
-## Learn More
+You can immediately test all core workflows without configuring any database credentials using our built-in demo profiles:
 
-To learn more about Next.js, take a look at the following resources:
+### 1. Seeker Experience (Priya Sharma)
+* Click **Log In** -> Select **Login as Priya Sharma (Seeker)**.
+* Click **Services** in the header. Explore the 13 seeded providers across 8 categories.
+* Click **Contact** on any provider card to open the Chat window, send messages, and receive automated mock responses.
+* Go to your **Dashboard** and click **Post Service Request** to publish a plumbing or painting requirement in Kharghar.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### 2. Provider Experience (Rohan Mehta)
+* Log out and **Log In** -> Select **Login as Rohan Mehta (Plumber)**.
+* Observe your provider analytics dashboard (with a custom sky-blue/yellow vector earnings graph) and toggle your availability status.
+* View incoming matched neighborhood requests and modify your skill sets on the sidebar.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 3. Authority Experience (Officer Devendra Patil)
+* Log out and **Log In** -> Select **Login as Officer Devendra Patil (Authority)**.
+* Inspect reported civic incidents plotted in real-time on the Leaflet map.
+* Expand any ticket row, click **Update Status**, change status to *Resolved*, add resolution comments, and click **Save Update**.
+* Draft and broadcast urgent neighborhood warnings using the Civil Alerts Composer.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## ☁️ Production Supabase Setup
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To transition from the local mock database to your cloud Supabase database:
+
+1. Create a new project at [database.supabase.com](https://database.supabase.com).
+2. Go to the **SQL Editor** in your Supabase dashboard.
+3. Paste and run the contents of [supabase/schema.sql](supabase/schema.sql) followed by [supabase/seed.sql](supabase/seed.sql).
+4. Copy your project connection credentials.
+5. Create a `.env.local` file in the root directory:
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=https://your-project-url.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-api-anon-key
+   ```
+6. Restart your server (`npm run dev`). The system will automatically detect the variables and route all transactions directly to your cloud PostgreSQL database.
+
+---
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more details.
